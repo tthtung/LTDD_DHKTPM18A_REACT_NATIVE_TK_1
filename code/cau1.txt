@@ -9,7 +9,9 @@ import {
 import { useState } from 'react';
 
 export default function App() {
-  const [products, setProduct] = useState();
+  const [products, setProduct] = useState([]);
+  const [name, setName] = useState('');
+  const [price, setPrice] = useState('');
   return (
     <View style={styles.container}>
       <Text
@@ -31,8 +33,8 @@ export default function App() {
           backgroundColor: '#fff',
         }}
         placeholder="Tên sản phẩm"
-        // value={name}
-        // onChangeText={setName}
+        value={name}
+        onChangeText={setName}
       />
       <TextInput
         style={{
@@ -44,11 +46,23 @@ export default function App() {
           backgroundColor: '#fff',
         }}
         placeholder="Giá sản phẩm"
-        // value={price}
-        // onChangeText={setPrice}
+        value={price}
+        onChangeText={setPrice}
         keyboardType="numeric"
       />
-      <Text>Số lượng: </Text>
+
+      <TouchableOpacity
+        style={{
+          backgroundColor: 'blue',
+          padding: 12,
+          borderRadius: 8,
+          alignItems: 'center',
+          marginBottom: 20,
+        }}>
+        <Text style={{ color: 'white' }}>Thêm</Text>
+      </TouchableOpacity>
+
+      <Text>Số lượng: {products.length}</Text>
     </View>
   );
 }
