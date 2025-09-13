@@ -1,0 +1,159 @@
+import {
+  StyleSheet,
+  Text,
+  View,
+  TextInput,
+  TouchableOpacity,
+  FlatList,
+} from 'react-native';
+import { useState } from 'react';
+import ProductList from './components/ProductList';
+import CartSummary from './components/CartSummary'
+
+export default function App() {
+  const [carts, setCarts] = useState([]);
+  const [name, setName] = useState('');
+  const [price, setPrice] = useState('');
+
+  const handleAdd = () => {
+    const newPro = { name, price: parseFloat(price) };
+    setCarts([...carts, newPro]);
+    setName('');
+    setPrice('');
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text
+        style={{
+          fontSize: 22,
+          fontWeight: 'bold',
+          marginBottom: 20,
+          textAlign: 'center',
+        }}>
+        Giỏ hàng
+      </Text>
+      <TextInput
+        style={{
+          borderWidth: 1,
+          borderColor: '#999',
+          borderRadius: 8,
+          padding: 10,
+          marginBottom: 10,
+          backgroundColor: '#fff',
+        }}
+        placeholder="Tên sản phẩm"
+        value={name}
+        onChangeText={setName}
+      />
+      <TextInput
+        style={{
+          borderWidth: 1,
+          borderColor: '#999',
+          borderRadius: 8,
+          padding: 10,
+          marginBottom: 10,
+          backgroundColor: '#fff',
+        }}
+        placeholder="Giá sản phẩm"
+        value={price}
+        onChangeText={setPrice}
+        keyboardType="numeric"
+      />
+
+      <TouchableOpacity
+        style={{
+          backgroundColor: 'blue',
+          padding: 12,
+          borderRadius: 8,
+          alignItems: 'center',
+          marginBottom: 20,
+        }}
+        onPress={() => handleAdd()}>
+        <Text style={{ color: 'white' }}>Thêm</Text>
+      </TouchableOpacity>
+
+      <ProductList products={carts} />
+
+      
+
+      <CartSummary num ={carts.length} total={carts.reduce((a, b) => a + b.price, 0)}/>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    backgroundColor: '#ecf0f1',
+    padding: 8,
+  },
+  paragraph: {
+    margin: 24,
+    fontSize: 18,
+    fontWeight: 'bold',
+    textAlign: 'center',
+  },
+});
+
+
+import {
+  StyleSheet,
+  Text,
+  View,
+  TextInput,
+  TouchableOpacity,
+  FlatList,
+} from 'react-native';
+import ProductItem from './ProductItem'
+
+export default function ProductList({ products }) {
+  return (
+    <FlatList
+        data={products}
+        keyExtractor={(item, index) => index.toString()}
+        renderItem={({ item, index }) => (
+          <ProductItem product = {item} />
+        )}
+      />
+  );
+}
+import {
+  StyleSheet,
+  Text,
+  View,
+  TextInput,
+  TouchableOpacity,
+  FlatList,
+} from 'react-native';
+
+export default function ProductItem({ product }) {
+  return (
+    <View>
+      <Text>
+        {product.name} - {product.price}
+      </Text>
+      <TouchableOpacity>
+        <Text>Xóa</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+import {
+  StyleSheet,
+  Text,
+  View,
+  TextInput,
+  TouchableOpacity,
+  FlatList,
+} from 'react-native';
+
+export default function CartSummary({ num, total }) {
+  return (
+    <View>
+      <Text>Số lượng: {num}</Text>
+      <Text>Tổng tiền: {total}</Text>
+    </View>
+  );
+}
